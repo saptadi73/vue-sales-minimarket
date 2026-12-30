@@ -1,22 +1,22 @@
 <template>
-  <div class="space-y-4">
+  <div class="min-w-0 space-y-4">
     <!-- Search & Filter -->
-    <div class="bg-white p-4 rounded-lg shadow">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
+    <div class="rounded-lg bg-white p-3 shadow sm:p-4">
+      <div class="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
+        <div class="min-w-0">
           <input
             v-model="searchQuery"
             type="text"
             placeholder="Cari produk (nama/kode/barcode)..."
             @input="debouncedSearch"
             :disabled="!hasSelectedCustomer"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="w-full min-w-0 rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <button
           @click="refresh"
           :disabled="isLoading || !hasSelectedCustomer"
-          class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 transition"
+          class="w-full rounded-lg bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700 disabled:bg-gray-400 sm:w-auto"
         >
           <span v-if="isLoading" class="flex items-center gap-2">
             <svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -35,7 +35,7 @@
     </div>
 
     <!-- Products Grid -->
-    <div class="bg-white rounded-lg shadow overflow-hidden">
+    <div class="min-w-0 overflow-hidden rounded-lg bg-white shadow">
       <div
         v-if="selectedCustomer"
         class="mx-4 mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800"
@@ -65,8 +65,62 @@
         <p class="text-sm text-red-800">{{ loadError }}</p>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm">
+      <div class="space-y-3 p-3 md:hidden">
+        <article
+          v-for="product in products"
+          :key="`mobile-product-${product.product_id}`"
+          class="min-w-0 rounded-xl border border-gray-200 p-4"
+        >
+          <div class="flex min-w-0 items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="break-words font-semibold text-gray-900">{{ product.name }}</p>
+              <p v-if="product.category_name" class="mt-1 text-xs text-gray-500">
+                {{ product.category_name }}
+              </p>
+            </div>
+            <span class="shrink-0 rounded bg-gray-100 px-2 py-1 font-mono text-xs text-gray-700">
+              {{ product.default_code }}
+            </span>
+          </div>
+          <div class="mt-3 grid grid-cols-2 items-end gap-3">
+            <div>
+              <p class="text-xs text-gray-500">Harga</p>
+              <p class="break-words font-semibold text-gray-900">{{ formatPrice(product.list_price) }}</p>
+              <p class="mt-1 text-xs text-gray-500">{{ product.uom_name }}</p>
+            </div>
+            <div>
+              <label class="mb-1 block text-right text-xs text-gray-500" :for="`qty-mobile-${product.product_id}`">
+                Quantity
+              </label>
+              <input
+                :id="`qty-mobile-${product.product_id}`"
+                :value="getProductQuantity(product.product_id)"
+                @input="
+                  (e) =>
+                    updateQuantity(product, parseInt((e.target as HTMLInputElement).value) || 0)
+                "
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-right focus:border-transparent focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-between border-t border-gray-100 pt-3">
+            <span class="text-sm text-gray-600">Total</span>
+            <span class="break-words font-bold text-blue-700">
+              {{ formatPrice(product.list_price * (getProductQuantity(product.product_id) || 0)) }}
+            </span>
+          </div>
+        </article>
+        <div v-if="products.length === 0" class="px-4 py-8 text-center text-sm text-gray-500">
+          Tidak ada produk
+        </div>
+      </div>
+
+      <div class="hidden min-w-0 overflow-x-auto md:block">
+        <table class="w-full min-w-[48rem] text-sm">
           <thead class="bg-gray-100 border-b border-gray-300">
             <tr>
               <th class="px-4 py-3 text-left font-semibold text-gray-700">Kode</th>
@@ -110,7 +164,7 @@
                   type="number"
                   min="0"
                   step="1"
-                  class="w-16 px-3 py-2 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  class="w-16 min-w-16 rounded-lg border border-gray-300 px-3 py-2 text-center focus:border-transparent focus:ring-2 focus:ring-blue-500"
                 />
               </td>
               <td class="px-4 py-3 text-right font-semibold text-blue-600">
@@ -149,24 +203,24 @@
     <!-- Pagination -->
     <div
       v-if="totalCount > limit"
-      class="flex justify-between items-center bg-white p-4 rounded-lg shadow"
+      class="flex flex-col gap-3 rounded-lg bg-white p-3 shadow sm:flex-row sm:items-center sm:justify-between sm:p-4"
     >
       <p class="text-sm text-gray-600">
         Menampilkan {{ offset + 1 }} - {{ Math.min(offset + limit, totalCount) }} dari
         {{ totalCount }}
       </p>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
         <button
           @click="previousPage"
           :disabled="offset === 0"
-          class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+          class="rounded-lg border border-gray-300 px-3 py-2 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4"
         >
           ← Sebelumnya
         </button>
         <button
           @click="nextPage"
           :disabled="offset + limit >= totalCount"
-          class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+          class="rounded-lg border border-gray-300 px-3 py-2 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4"
         >
           Selanjutnya →
         </button>

@@ -2,14 +2,16 @@
   <Layout>
     <div class="space-y-6">
       <!-- Header -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 class="text-3xl font-bold text-gray-900">Daftar Sales Order</h1>
+          <h1 class="break-words text-2xl font-bold text-gray-900 sm:text-3xl">
+            Daftar Sales Order
+          </h1>
           <p class="text-gray-600 mt-1">Kelola semua sales order Anda</p>
         </div>
         <router-link
           to="/orders/create"
-          class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition inline-flex items-center gap-2 justify-center"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700 sm:w-auto"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -24,39 +26,39 @@
       </div>
 
       <!-- Filter Ringkas -->
-      <div class="bg-white rounded-lg shadow p-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
+      <div class="min-w-0 rounded-lg bg-white p-3 shadow sm:p-4">
+        <div class="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-3">
+          <div class="min-w-0">
             <label class="block text-sm font-medium text-gray-700 mb-1"
               >Dari Tanggal Pengiriman</label
             >
             <input
               v-model="filters.date_from"
               type="date"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="w-full min-w-0 rounded-lg border border-gray-300 px-3 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
             />
             <p v-if="filters.date_from" class="mt-1 text-xs text-gray-500">
               {{ formatDateInputValue(filters.date_from) }}
             </p>
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-sm font-medium text-gray-700 mb-1"
               >Sampai Tanggal Pengiriman</label
             >
             <input
               v-model="filters.date_to"
               type="date"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="w-full min-w-0 rounded-lg border border-gray-300 px-3 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
             />
             <p v-if="filters.date_to" class="mt-1 text-xs text-gray-500">
               {{ formatDateInputValue(filters.date_to) }}
             </p>
           </div>
-          <div class="flex items-end">
+          <div class="flex min-w-0 items-end">
             <button
               @click="loadOrders"
               :disabled="isLoading"
-              class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 transition"
+              class="w-full rounded-lg bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700 disabled:bg-gray-400"
             >
               <span v-if="isLoading">Memuat...</span>
               <span v-else>Muat Daftar Order</span>
@@ -96,16 +98,79 @@
       </div>
 
       <!-- Data Table -->
-      <div class="bg-white rounded-lg shadow overflow-hidden">
-        <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+      <div class="min-w-0 overflow-hidden rounded-lg bg-white shadow">
+        <div
+          class="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-3"
+        >
           <p class="text-sm text-gray-600">
             Total Order:
             <span class="font-semibold text-gray-900">{{ totalOrders }}</span>
           </p>
           <p v-if="lastSourceLabel" class="text-xs text-gray-500">Sumber: {{ lastSourceLabel }}</p>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
+        <div class="space-y-3 p-3 md:hidden">
+          <div
+            v-if="!isLoading && orders.length === 0"
+            class="rounded-lg border border-dashed border-gray-300 px-4 py-10 text-center text-sm text-gray-500"
+          >
+            Belum ada Sales Order pada rentang tanggal ini.
+          </div>
+          <article
+            v-for="(order, idx) in orders"
+            :key="`mobile-${orderKey(order, idx)}`"
+            class="min-w-0 rounded-xl border border-gray-200 p-4"
+          >
+            <div class="flex min-w-0 items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="break-words font-semibold text-gray-900">{{ orderName(order) }}</p>
+                <p class="mt-1 text-xs text-gray-500">{{ formatDate(orderDate(order)) }}</p>
+              </div>
+              <span
+                class="shrink-0 rounded-full px-2 py-1 text-xs font-semibold"
+                :class="stateBadgeClass(order.state)"
+              >
+                {{ order.state || '-' }}
+              </span>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+              <div class="min-w-0 col-span-2">
+                <dt class="text-xs text-gray-500">Customer</dt>
+                <dd class="break-words font-medium text-gray-900">{{ orderCustomer(order) }}</dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="text-xs text-gray-500">Toko</dt>
+                <dd class="break-words text-gray-700">{{ order.store_name || '-' }}</dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="text-xs text-gray-500">Kendaraan</dt>
+                <dd class="break-words text-gray-700">{{ order.vehicle_name || '-' }}</dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="text-xs text-gray-500">Booking Fleet</dt>
+                <dd class="break-words text-gray-700">
+                  {{ order.fleet_booking_name || '-' }}
+                  <span v-if="order.fleet_driver_name" class="block text-xs text-gray-500">
+                    Driver: {{ order.fleet_driver_name }}
+                  </span>
+                </dd>
+              </div>
+              <div class="min-w-0 text-right">
+                <dt class="text-xs text-gray-500">Total</dt>
+                <dd class="break-words font-semibold text-blue-700">{{ formatPrice(orderAmount(order)) }}</dd>
+              </div>
+            </dl>
+            <router-link
+              v-if="canEditOrder(order)"
+              :to="`/orders/${order.sale_order_id || order.order_id || order.id}/edit`"
+              class="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+            >
+              Edit Order
+            </router-link>
+          </article>
+        </div>
+
+        <div class="hidden min-w-0 overflow-x-auto md:block">
+          <table class="w-full min-w-[64rem] text-sm">
             <thead class="bg-gray-100 border-b border-gray-300">
               <tr>
                 <th class="px-4 py-3 text-left font-semibold text-gray-700">No SO</th>
@@ -168,7 +233,9 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-between text-xs text-gray-500">
+      <div
+        class="flex flex-col gap-3 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between"
+      >
         <span>
           Terakhir sinkron:
           {{ lastSyncedAt ? formatSyncTime(lastSyncedAt) : '-' }}
@@ -183,7 +250,7 @@
         </button>
       </div>
 
-      <div v-if="loadError" class="bg-red-50 border border-red-200 rounded-lg p-4">
+      <div v-if="loadError" class="rounded-lg border border-red-200 bg-red-50 p-3 sm:p-4">
         <p class="text-sm text-red-700">
           {{ loadError }}
         </p>

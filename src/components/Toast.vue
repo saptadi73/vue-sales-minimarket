@@ -1,6 +1,8 @@
 <template>
   <Teleport to="body">
-    <div class="fixed top-4 right-4 z-50 space-y-2 max-w-sm pointer-events-none">
+    <div
+      class="pointer-events-none fixed left-4 right-4 top-4 z-50 mx-auto max-w-sm space-y-2 sm:left-auto sm:right-4 sm:mx-0"
+    >
       <transition-group name="slide" tag="div">
         <div
           v-for="notification in notifications"

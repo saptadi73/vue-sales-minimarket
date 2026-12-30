@@ -1,27 +1,35 @@
 <template>
   <header class="bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg sticky top-0 z-40">
-    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+    <div
+      class="mx-auto flex w-full min-w-0 items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-4"
+    >
       <!-- Logo -->
-      <div class="flex items-center gap-3">
+      <div class="flex min-w-0 items-center gap-2 sm:gap-3">
         <div
-          class="w-10 h-10 bg-white rounded-lg p-1 flex items-center justify-center overflow-hidden"
+          class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1"
         >
           <img :src="appIcon" alt="Sales Minimarket" class="w-full h-full object-contain" />
         </div>
-        <div>
-          <h1 class="text-xl font-bold">Sales Minimarket</h1>
+        <div class="min-w-0">
+          <h1 class="truncate text-base font-bold sm:text-xl">Sales Minimarket</h1>
           <p class="text-xs text-blue-100">Susu Olahan</p>
         </div>
       </div>
 
       <!-- User Info & Actions -->
-      <div class="flex items-center gap-4">
+      <div class="flex shrink-0 items-center gap-2 sm:gap-4">
         <div v-if="authStore.user" class="text-right hidden sm:block">
-          <p class="font-medium text-sm">{{ authStore.user.name }}</p>
-          <p class="text-xs text-blue-100">{{ authStore.user.company_name }}</p>
+          <p class="max-w-48 truncate text-sm font-medium">{{ authStore.user.name }}</p>
+          <p class="max-w-48 truncate text-xs text-blue-100">{{ authStore.user.company_name }}</p>
         </div>
 
-        <button @click="toggleMenu" class="p-2 hover:bg-blue-500 rounded-lg transition">
+        <button
+          type="button"
+          aria-label="Buka menu navigasi"
+          :aria-expanded="showMenu"
+          @click="toggleMenu"
+          class="shrink-0 rounded-lg p-2 transition hover:bg-blue-500"
+        >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
@@ -52,10 +60,15 @@
     >
       <div
         v-show="showMenu"
-        class="fixed top-0 left-0 w-64 h-screen bg-blue-800 text-white p-4 z-50 lg:hidden overflow-y-auto"
+        class="fixed left-0 top-0 z-50 h-dvh w-72 max-w-[calc(100vw-2rem)] overflow-y-auto bg-blue-800 p-4 text-white lg:hidden"
       >
         <div class="mb-6">
-          <button @click="showMenu = false" class="p-2 hover:bg-blue-700 rounded-lg float-right">
+          <button
+            type="button"
+            aria-label="Tutup menu navigasi"
+            @click="showMenu = false"
+            class="float-right rounded-lg p-2 hover:bg-blue-700"
+          >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -72,6 +85,8 @@
             to="/"
             @click="showMenu = false"
             class="block px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+            active-class="bg-blue-700 font-semibold"
+            exact
           >
             Dashboard
           </router-link>
@@ -79,6 +94,7 @@
             to="/orders/create"
             @click="showMenu = false"
             class="block px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+            active-class="bg-blue-700 font-semibold"
           >
             Buat Order
           </router-link>
@@ -86,6 +102,7 @@
             to="/orders"
             @click="showMenu = false"
             class="block px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+            active-class="bg-blue-700 font-semibold"
           >
             Daftar Order
           </router-link>
@@ -93,6 +110,7 @@
             to="/reports"
             @click="showMenu = false"
             class="block px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+            active-class="bg-blue-700 font-semibold"
           >
             Report
           </router-link>

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative">
+  <div class="relative min-w-0">
     <input
       v-model="keyword"
       @input="onInput"
@@ -11,7 +11,7 @@
       @keydown.esc.prevent="onEscape"
       type="text"
       placeholder="Ketik nama customer, kode, atau QR ref..."
-      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+      class="w-full min-w-0 rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
     />
 
     <svg

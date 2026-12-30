@@ -1,6 +1,6 @@
 <template>
   <div
-    class="min-h-screen bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 flex items-center justify-center p-4"
+    class="flex min-h-dvh items-center justify-center bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 p-3 sm:p-4"
   >
     <!-- Animated Background Elements -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
@@ -19,7 +19,9 @@
       <!-- Card -->
       <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
         <!-- Header -->
-        <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-8 text-white text-center">
+        <div
+          class="bg-gradient-to-r from-blue-600 to-blue-700 px-5 py-6 text-center text-white sm:px-8 sm:py-8"
+        >
           <div
             class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
           >
@@ -30,7 +32,7 @@
         </div>
 
         <!-- Form -->
-        <form @submit.prevent="handleLogin" class="p-8 space-y-6">
+        <form @submit.prevent="handleLogin" class="space-y-5 p-5 sm:space-y-6 sm:p-8">
           <!-- Email -->
           <div>
             <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
@@ -103,8 +105,8 @@
           <!-- Info -->
           <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
             <p class="text-xs text-blue-800">
-              <strong>Production:</strong> Gunakan kredensial akun Odoo Anda untuk login.
-              Server dan database production sudah dikonfigurasi secara tetap.
+              <strong>Production:</strong> Gunakan kredensial akun Odoo Anda untuk login. Server dan
+              database production sudah dikonfigurasi secara tetap.
             </p>
           </div>
         </form>

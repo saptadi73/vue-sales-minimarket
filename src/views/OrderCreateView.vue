@@ -3,14 +3,14 @@
     <div class="space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 class="text-3xl font-bold text-gray-900">Buat Sales Order</h1>
+          <h1 class="break-words text-2xl font-bold text-gray-900 sm:text-3xl">Buat Sales Order</h1>
           <p class="text-gray-600 mt-1">Masukkan data order dan pilih produk yang ingin dijual</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="order-1 lg:col-span-6">
-          <div class="bg-white rounded-lg shadow-md p-6 space-y-6">
+      <div class="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
+        <div class="order-1 min-w-0 lg:col-span-6">
+          <div class="min-w-0 space-y-6 rounded-lg bg-white p-4 shadow-md sm:p-6">
             <h2 class="text-lg font-semibold text-gray-900">Detail Order</h2>
 
             <form id="order-form" @submit.prevent="submitOrder" class="space-y-4">
@@ -137,10 +137,10 @@
           </div>
         </div>
 
-        <div class="order-2 lg:col-span-6 space-y-6">
+        <div class="order-2 min-w-0 space-y-6 lg:col-span-6">
           <ProductGrid />
 
-          <div class="bg-white rounded-lg shadow-md p-6 space-y-4">
+          <div class="min-w-0 space-y-4 rounded-lg bg-white p-4 shadow-md sm:p-6">
             <h2 class="text-lg font-semibold text-gray-900">Ringkasan Order</h2>
 
             <div class="bg-gray-50 rounded-lg p-4 space-y-2 border border-gray-200">
@@ -207,7 +207,9 @@
         v-if="showVehicleConflictConfirm"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
       >
-        <div class="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">
+        <div
+          class="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-4 shadow-xl sm:p-6"
+        >
           <h3 class="text-lg font-semibold text-gray-900">Konfirmasi Jadwal Kendaraan</h3>
           <p class="mt-2 text-sm text-gray-700">
             {{ vehicleConflictMessage }}
@@ -217,7 +219,7 @@
             skenario konfirmasi, bukan double create.
           </p>
 
-          <div class="mt-5 flex items-center justify-end gap-3">
+          <div class="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
             <button
               type="button"
               :disabled="orderStore.isSubmitting"

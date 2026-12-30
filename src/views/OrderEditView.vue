@@ -3,7 +3,7 @@
     <div class="space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 class="text-3xl font-bold text-gray-900">Edit Sales Order</h1>
+          <h1 class="break-words text-2xl font-bold text-gray-900 sm:text-3xl">Edit Sales Order</h1>
           <p v-if="loadingOrder" class="text-gray-600 mt-1">Memuat data order...</p>
           <p v-else-if="currentOrder" class="text-gray-600 mt-1">
             Ubah detail order: <span class="font-semibold">{{ currentOrder.name }}</span>
@@ -11,7 +11,7 @@
         </div>
       </div>
 
-      <div v-if="loadingOrder" class="bg-white rounded-lg shadow p-6 text-center">
+      <div v-if="loadingOrder" class="rounded-lg bg-white p-4 text-center shadow sm:p-6">
         <svg
           class="w-8 h-8 animate-spin mx-auto"
           fill="none"
@@ -28,19 +28,19 @@
         <p class="mt-2 text-gray-600">Memuat data order...</p>
       </div>
 
-      <div v-else-if="loadError" class="bg-red-50 border border-red-200 rounded-lg p-4">
+      <div v-else-if="loadError" class="rounded-lg border border-red-200 bg-red-50 p-3 sm:p-4">
         <p class="text-red-800">{{ loadError }}</p>
         <router-link to="/orders" class="text-red-600 hover:text-red-800 text-sm mt-2 inline-block">
           ← Kembali ke daftar order
         </router-link>
       </div>
 
-      <div v-else-if="currentOrder" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="order-1 lg:col-span-6">
-          <div class="bg-white rounded-lg shadow-md p-6 space-y-6">
+      <div v-else-if="currentOrder" class="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
+        <div class="order-1 min-w-0 lg:col-span-6">
+          <div class="min-w-0 space-y-6 rounded-lg bg-white p-4 shadow-md sm:p-6">
             <div>
               <h2 class="text-lg font-semibold text-gray-900 mb-4">Detail Order</h2>
-              <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+              <div class="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-3 sm:p-4">
                 <p class="text-sm">
                   <span class="text-gray-600">No SO:</span>
                   <span class="font-semibold">{{ currentOrder.name }}</span>
@@ -156,14 +156,14 @@
           </div>
         </div>
 
-        <div class="order-2 lg:col-span-6 space-y-6">
+        <div class="order-2 min-w-0 space-y-6 lg:col-span-6">
           <ProductGrid :isEditMode="true" />
 
-          <div class="bg-white rounded-lg shadow-md p-6 space-y-4">
+          <div class="min-w-0 space-y-4 rounded-lg bg-white p-4 shadow-md sm:p-6">
             <h2 class="text-lg font-semibold text-gray-900">Ringkasan Order</h2>
 
             <div class="bg-gray-50 rounded-lg p-4 space-y-2 border border-gray-200">
-              <div class="flex justify-between text-sm">
+              <div class="flex justify-between gap-3 text-sm">
                 <span class="text-gray-600">Total Items:</span>
                 <span class="font-semibold text-gray-900">{{ orderStore.totalItems }}</span>
               </div>
@@ -171,7 +171,7 @@
                 <span class="text-gray-600">Produk Berbeda:</span>
                 <span class="font-semibold text-gray-900">{{ totalDistinctProducts }}</span>
               </div>
-              <div class="border-t border-gray-300 pt-2 flex justify-between">
+              <div class="flex justify-between gap-3 border-t border-gray-300 pt-2">
                 <span class="text-gray-700 font-medium">Total Harga:</span>
                 <span class="font-bold text-blue-600">{{
                   formatPrice(orderStore.totalAmount)

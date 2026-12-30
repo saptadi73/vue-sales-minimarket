@@ -1,8 +1,8 @@
 <template>
-  <div class="flex h-screen bg-gray-50 overflow-hidden">
+  <div class="flex min-h-dvh flex-col bg-gray-50 lg:h-dvh lg:flex-row lg:overflow-hidden">
     <!-- Sidebar -->
     <aside
-      class="hidden lg:flex flex-col w-64 bg-gradient-to-b from-blue-800 to-blue-900 text-white shadow-xl"
+      class="hidden w-64 shrink-0 flex-col bg-gradient-to-b from-blue-800 to-blue-900 text-white shadow-xl lg:flex"
     >
       <!-- Logo -->
       <div class="p-6 flex items-center gap-3 border-b border-blue-700">
@@ -100,10 +100,10 @@
     </aside>
 
     <!-- Main Content -->
-    <div class="flex-1 flex flex-col overflow-hidden">
+    <div class="flex min-w-0 flex-1 flex-col lg:min-h-0 lg:overflow-hidden">
       <Header />
-      <main class="flex-1 overflow-y-auto">
-        <div class="container mx-auto p-4 md:p-6">
+      <main class="min-w-0 flex-1 lg:min-h-0 lg:overflow-y-auto">
+        <div class="mx-auto w-full min-w-0 max-w-[90rem] p-3 sm:p-4 md:p-6">
           <slot />
         </div>
       </main>

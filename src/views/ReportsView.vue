@@ -3,20 +3,20 @@
     <div class="space-y-6">
       <!-- Header -->
       <div>
-        <h1 class="text-3xl font-bold text-gray-900">Report Pengiriman</h1>
+        <h1 class="break-words text-2xl font-bold text-gray-900 sm:text-3xl">Report Pengiriman</h1>
         <p class="text-gray-600 mt-1">Analisis dan laporan penjualan Anda</p>
       </div>
 
       <!-- Filter Section -->
-      <div class="bg-white rounded-lg shadow p-6">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <div class="min-w-0 rounded-lg bg-white p-4 shadow sm:p-6">
+        <div class="mb-6 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-4">
           <!-- Date From -->
-          <div>
+          <div class="min-w-0">
             <label class="block text-sm font-medium text-gray-700 mb-2">Dari Tanggal</label>
             <input
               v-model="filters.date_from"
               type="date"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="w-full min-w-0 rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
             />
             <p v-if="filters.date_from" class="mt-1 text-xs text-gray-500">
               {{ formatDateInputValue(filters.date_from) }}
@@ -24,12 +24,12 @@
           </div>
 
           <!-- Date To -->
-          <div>
+          <div class="min-w-0">
             <label class="block text-sm font-medium text-gray-700 mb-2">Sampai Tanggal</label>
             <input
               v-model="filters.date_to"
               type="date"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="w-full min-w-0 rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
             />
             <p v-if="filters.date_to" class="mt-1 text-xs text-gray-500">
               {{ formatDateInputValue(filters.date_to) }}
@@ -37,11 +37,11 @@
           </div>
 
           <!-- Store -->
-          <div>
+          <div class="min-w-0">
             <label class="block text-sm font-medium text-gray-700 mb-2">Toko</label>
             <select
               v-model.number="filters.store_id"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="w-full min-w-0 rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
             >
               <option value="">Semua Toko</option>
               <option v-for="store in stores" :key="store.store_id" :value="store.store_id">
@@ -51,11 +51,11 @@
           </div>
 
           <!-- Vehicle -->
-          <div>
+          <div class="min-w-0">
             <label class="block text-sm font-medium text-gray-700 mb-2">Kendaraan</label>
             <select
               v-model.number="filters.vehicle_id"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="w-full min-w-0 rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
             >
               <option value="">Semua Kendaraan</option>
               <option
@@ -70,11 +70,11 @@
         </div>
 
         <!-- Buttons -->
-        <div class="flex flex-col sm:flex-row gap-3">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <button
             @click="loadReport"
             :disabled="isLoading"
-            class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 transition"
+            class="w-full px-6 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 transition sm:w-auto"
           >
             <span v-if="isLoading" class="flex items-center gap-2">
               <svg
@@ -97,13 +97,13 @@
           <button
             @click="refreshNow"
             :disabled="isLoading"
-            class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition disabled:bg-gray-100"
+            class="w-full px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition disabled:bg-gray-100 sm:w-auto"
           >
             Refresh Sekarang
           </button>
           <button
             @click="exportReport"
-            class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition"
+            class="w-full px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition sm:w-auto"
           >
             📥 Export Excel
           </button>
@@ -114,24 +114,28 @@
       </div>
 
       <!-- Summary Statistics -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="bg-white rounded-lg shadow p-6">
+      <div class="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-4">
+        <div class="min-w-0 rounded-lg bg-white p-4 shadow sm:p-6">
           <p class="text-gray-600 text-sm">Total Baris</p>
-          <p class="text-3xl font-bold text-gray-900 mt-2">{{ summary.total_orders || 0 }}</p>
+          <p class="mt-2 break-words text-2xl font-bold text-gray-900 sm:text-3xl">
+            {{ summary.total_orders || 0 }}
+          </p>
         </div>
-        <div class="bg-white rounded-lg shadow p-6">
+        <div class="min-w-0 rounded-lg bg-white p-4 shadow sm:p-6">
           <p class="text-gray-600 text-sm">Total Quantity</p>
-          <p class="text-3xl font-bold text-gray-900 mt-2">{{ summary.total_quantity || 0 }}</p>
+          <p class="mt-2 break-words text-2xl font-bold text-gray-900 sm:text-3xl">
+            {{ summary.total_quantity || 0 }}
+          </p>
         </div>
-        <div class="bg-white rounded-lg shadow p-6">
+        <div class="min-w-0 rounded-lg bg-white p-4 shadow sm:p-6">
           <p class="text-gray-600 text-sm">Total Penjualan</p>
-          <p class="text-3xl font-bold text-blue-600 mt-2">
+          <p class="mt-2 break-words text-xl font-bold text-blue-600 sm:text-3xl">
             {{ formatPrice(summary.total_amount || 0) }}
           </p>
         </div>
-        <div class="bg-white rounded-lg shadow p-6">
+        <div class="min-w-0 rounded-lg bg-white p-4 shadow sm:p-6">
           <p class="text-gray-600 text-sm">Rata-rata per Order</p>
-          <p class="text-3xl font-bold text-green-600 mt-2">
+          <p class="mt-2 break-words text-xl font-bold text-green-600 sm:text-3xl">
             {{
               formatPrice(
                 summary.total_amount && summary.total_orders
@@ -144,9 +148,74 @@
       </div>
 
       <!-- Report Data -->
-      <div class="bg-white rounded-lg shadow overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
+      <div class="min-w-0 overflow-hidden rounded-lg bg-white shadow">
+        <div class="space-y-3 p-3 md:hidden">
+          <div
+            v-if="reportData.length === 0"
+            class="rounded-lg border border-dashed border-gray-300 px-4 py-8 text-center text-sm text-gray-500"
+          >
+            Tidak ada data. Silakan klik "Tampilkan Report" untuk melihat laporan.
+          </div>
+          <article
+            v-for="(item, index) in reportData"
+            :key="`mobile-report-${index}`"
+            class="min-w-0 rounded-xl border border-gray-200 p-4"
+          >
+            <div class="flex min-w-0 items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="break-words font-semibold text-gray-900">
+                  {{ item.sale_order_name || '-' }}
+                </p>
+                <p class="mt-1 text-xs text-gray-500">
+                  {{ formatDate(item.delivery_date || item.date_order) }}
+                </p>
+              </div>
+              <p class="shrink-0 text-right font-bold text-blue-700">
+                {{ formatPrice(item.price_total || 0) }}
+              </p>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+              <div class="col-span-2 min-w-0">
+                <dt class="text-xs text-gray-500">Customer</dt>
+                <dd class="break-words text-gray-900">{{ item.customer_name || '-' }}</dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="text-xs text-gray-500">Toko/Wilayah</dt>
+                <dd class="break-words text-gray-700">{{ item.store_name || '-' }}</dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="text-xs text-gray-500">Kendaraan</dt>
+                <dd class="break-words text-gray-700">{{ item.vehicle_name || '-' }}</dd>
+              </div>
+              <div class="col-span-2 min-w-0">
+                <dt class="text-xs text-gray-500">Produk</dt>
+                <dd class="break-words font-medium text-gray-900">{{ item.product_name || '-' }}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-gray-500">Qty</dt>
+                <dd class="text-gray-700">{{ formatQuantity(item.quantity) }} {{ item.uom_name || '' }}</dd>
+              </div>
+              <div class="text-right">
+                <dt class="text-xs text-gray-500">Subtotal</dt>
+                <dd class="font-medium text-gray-900">{{ formatPrice(item.price_subtotal || 0) }}</dd>
+              </div>
+              <div v-if="getReportNote(item)" class="col-span-2 min-w-0">
+                <dt class="text-xs text-gray-500">Note</dt>
+                <dd class="break-words whitespace-pre-wrap text-gray-700">{{ getReportNote(item) }}</dd>
+              </div>
+            </dl>
+            <router-link
+              v-if="isFirstItemOfOrder(item, index) && canEditFromReport(item)"
+              :to="`/orders/${item.sale_order_id}/edit`"
+              class="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+            >
+              Edit Order
+            </router-link>
+          </article>
+        </div>
+
+        <div class="hidden min-w-0 overflow-x-auto md:block">
+          <table class="w-full min-w-[72rem] text-sm">
             <thead class="bg-gray-100 border-b border-gray-300">
               <tr>
                 <th class="px-4 py-3 text-left font-semibold text-gray-700">Tanggal</th>
@@ -227,7 +296,7 @@
       </div>
 
       <!-- Help Info -->
-      <div class="bg-purple-50 border border-purple-200 rounded-lg p-6">
+      <div class="rounded-lg border border-purple-200 bg-purple-50 p-4 sm:p-6">
         <h3 class="text-lg font-semibold text-purple-900 mb-3">📊 Fitur Report</h3>
         <ul class="space-y-2 text-sm text-purple-800">
           <li>✓ Filter laporan berdasarkan range tanggal</li>
