@@ -1,7 +1,9 @@
+import { APP_CONFIG } from './app'
+
 // API Configuration
 export const API_CONFIG = {
   // Base URL - sesuaikan dengan Odoo instance Anda
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? '',
+  baseURL: APP_CONFIG.odooUrl,
 
   // Endpoints
   endpoints: {

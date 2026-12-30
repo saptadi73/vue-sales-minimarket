@@ -27,7 +27,7 @@ Saya telah membuat aplikasi modern yang lengkap dengan:
 - 📱 **Responsive Design** - Sempurna di mobile, tablet, dan desktop
 - 🎨 **Modern UI** - Gradient, shadow, smooth animations dengan Tailwind CSS
 - 🔐 **Secure Auth** - Session-based login dengan Odoo
-- 🌐 **Dynamic URL** - Ganti Odoo URL dari login page tanpa edit config
+- 🌐 **Fixed Production Backend** - Terhubung ke Odoo production yang sudah dikonfigurasi
 - ⚡ **Fast Performance** - Built dengan Vite (kompilasi 735ms!)
 - 🌐 **Multi-language Ready** - Structure siap untuk i18n
 - 📊 **State Management** - Pinia untuk order & auth
@@ -59,7 +59,7 @@ Buka file `.env.local` dan atur:
 VITE_API_BASE_URL=http://localhost:8069
 ```
 
-**💡 Tips**: Anda bisa langsung mengganti URL Odoo dari halaman login! URL akan otomatis tersimpan untuk login berikutnya, jadi tidak perlu mengubah file ini.
+URL Odoo dan database production dikunci di konfigurasi aplikasi. Halaman login hanya meminta username dan password.
 
 Untuk production di domain frontend `https://suol.kanjabung.web.id`, rekomendasi adalah mode same-origin via reverse proxy:
 

@@ -2,6 +2,7 @@ import { postJsonRpc, updateHttpClientBaseUrl } from './httpClient'
 import { API_CONFIG } from '@/config/api'
 import { getApiBaseUrl } from '@/utils/apiUrl'
 import type { LoginCredentials, AuthResponse, User } from '@/types'
+import { APP_CONFIG } from '@/config/app'
 
 function extractBackendAuthErrorMessage(error: unknown): string {
   const err = error as any
@@ -92,7 +93,7 @@ export const authService = {
       const response = await postJsonRpc<AuthResponse>(API_CONFIG.endpoints.authenticate, {
         login: credentials.login,
         password: credentials.password,
-        db: credentials.db,
+        db: APP_CONFIG.database,
       })
 
       // Kasus umum Odoo: HTTP 200 tapi status API = error

@@ -31,41 +31,6 @@
 
         <!-- Form -->
         <form @submit.prevent="handleLogin" class="p-8 space-y-6">
-          <!-- Odoo URL -->
-          <div>
-            <label for="odoo-url" class="block text-sm font-medium text-gray-700 mb-2">
-              Odoo URL
-            </label>
-            <input
-              id="odoo-url"
-              v-model="form.odooUrl"
-              type="text"
-              placeholder="Kosongkan untuk pakai server default"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-            />
-            <p class="text-xs text-gray-500 mt-1">
-              Kosongkan jika menggunakan server yang sama (production). Isi jika ingin override,
-              contoh: <code class="bg-gray-100 px-1 rounded">localhost:8069</code>
-            </p>
-            <div v-if="urlError" class="text-xs text-red-600 mt-1">{{ urlError }}</div>
-          </div>
-
-          <!-- Database -->
-          <div>
-            <label for="database" class="block text-sm font-medium text-gray-700 mb-2">
-              Database
-            </label>
-            <input
-              id="database"
-              v-model="form.db"
-              type="text"
-              placeholder="e.g., odoo_production"
-              required
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-            />
-            <p class="text-xs text-gray-500 mt-1">Nama database Odoo Anda</p>
-          </div>
-
           <!-- Email -->
           <div>
             <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
@@ -138,7 +103,8 @@
           <!-- Info -->
           <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
             <p class="text-xs text-blue-800">
-              <strong>Demo:</strong> Gunakan kredensial akun Odoo Anda untuk login.
+              <strong>Production:</strong> Gunakan kredensial akun Odoo Anda untuk login.
+              Server dan database production sudah dikonfigurasi secara tetap.
             </p>
           </div>
         </form>
@@ -154,7 +120,6 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
-import { validateApiUrl, setApiBaseUrl } from '@/utils/apiUrl'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -162,47 +127,18 @@ const authStore = useAuthStore()
 const form = ref({
   login: '',
   password: '',
-  db: '',
-  odooUrl: '',
 })
 
-const urlError = ref<string>('')
-
 onMounted(() => {
-  // If already logged in, redirect to dashboard
   if (authStore.isAuthenticated) {
     router.push('/')
-  }
-
-  // Load URL dari localStorage (jika user sudah pernah login)
-  const savedUrl = localStorage.getItem('apiBaseUrl')
-  if (savedUrl) {
-    form.value.odooUrl = savedUrl
   }
 })
 
 async function handleLogin() {
   authStore.clearError()
-  urlError.value = ''
 
-  // Validate URL jika diisi
-  if (form.value.odooUrl.trim()) {
-    const validation = validateApiUrl(form.value.odooUrl)
-    if (!validation.valid) {
-      urlError.value = validation.error || 'URL tidak valid'
-      return
-    }
-  } else {
-    // URL kosong → bersihkan localStorage agar pakai mode relative/same-origin
-    setApiBaseUrl('')
-  }
-
-  const success = await authStore.login(
-    form.value.login,
-    form.value.password,
-    form.value.db,
-    form.value.odooUrl || undefined,
-  )
+  const success = await authStore.login(form.value.login, form.value.password)
 
   if (success) {
     router.push('/')

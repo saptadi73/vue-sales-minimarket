@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import authService from '@/services/authService'
-import { setApiBaseUrl } from '@/utils/apiUrl'
 import type { User } from '@/types'
+import { APP_CONFIG } from '@/config/app'
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
@@ -22,22 +22,15 @@ export const useAuthStore = defineStore('auth', () => {
   async function login(
     email: string,
     password: string,
-    database: string,
-    apiUrl?: string,
   ): Promise<boolean> {
     isLoading.value = true
     error.value = null
 
     try {
-      // Jika URL diberikan, set ke API base
-      if (apiUrl) {
-        setApiBaseUrl(apiUrl)
-      }
-
       const response = await authService.login({
         login: email,
         password,
-        db: database,
+        db: APP_CONFIG.database,
       })
 
       if (response.status === 'success' && response.data) {
