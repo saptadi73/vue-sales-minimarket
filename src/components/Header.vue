@@ -1,17 +1,17 @@
 <template>
   <header class="bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg sticky top-0 z-40">
     <div
-      class="mx-auto flex w-full min-w-0 items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-4"
+      class="mx-auto flex w-full min-w-0 items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-4"
     >
       <!-- Logo -->
       <div class="flex min-w-0 items-center gap-2 sm:gap-3">
         <div
-          class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1"
+          class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1 sm:h-10 sm:w-10"
         >
           <img :src="appIcon" alt="Sales Minimarket" class="w-full h-full object-contain" />
         </div>
         <div class="min-w-0">
-          <h1 class="truncate text-base font-bold sm:text-xl">Sales Minimarket</h1>
+          <h1 class="truncate text-sm font-bold sm:text-xl">Sales Minimarket</h1>
           <p class="text-xs text-blue-100">Susu Olahan</p>
         </div>
       </div>
@@ -28,9 +28,9 @@
           aria-label="Buka menu navigasi"
           :aria-expanded="showMenu"
           @click="toggleMenu"
-          class="shrink-0 rounded-lg p-2 transition hover:bg-blue-500"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition hover:bg-blue-500"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"

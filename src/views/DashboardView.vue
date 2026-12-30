@@ -3,12 +3,12 @@
     <!-- Welcome Section -->
     <div class="mb-6 sm:mb-8">
       <div
-        class="rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 p-5 text-white shadow-lg sm:p-8"
+        class="rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 p-4 text-white shadow-lg sm:p-8"
       >
-        <h2 class="mb-2 break-words text-2xl font-bold sm:text-3xl">
+        <h2 class="mb-2 break-words text-lg font-bold sm:text-3xl">
           Selamat Datang, {{ authStore.user?.name }}!
         </h2>
-        <p class="text-base text-blue-100 sm:text-lg">
+        <p class="text-sm text-blue-100 sm:text-lg">
           {{ getGreeting() }} - Silakan mulai membuat sales order atau lihat laporan penjualan Anda.
         </p>
       </div>
@@ -18,10 +18,12 @@
     <div class="mb-6 grid grid-cols-1 gap-4 md:mb-8 md:grid-cols-3 md:gap-6">
       <router-link
         to="/orders/create"
-        class="min-w-0 rounded-lg bg-white p-4 shadow-md transition-shadow hover:shadow-lg sm:p-6"
+        class="min-w-0 rounded-lg bg-white p-3 shadow-md transition-shadow hover:shadow-lg sm:p-6"
       >
-        <div class="flex items-center gap-4">
-          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-100">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 sm:h-12 sm:w-12"
+          >
             <svg
               class="w-6 h-6 text-blue-600"
               fill="none"
@@ -45,10 +47,12 @@
 
       <router-link
         to="/orders"
-        class="min-w-0 rounded-lg bg-white p-4 shadow-md transition-shadow hover:shadow-lg sm:p-6"
+        class="min-w-0 rounded-lg bg-white p-3 shadow-md transition-shadow hover:shadow-lg sm:p-6"
       >
-        <div class="flex items-center gap-4">
-          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-green-100">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-green-100 sm:h-12 sm:w-12"
+          >
             <svg
               class="w-6 h-6 text-green-600"
               fill="none"
@@ -72,10 +76,12 @@
 
       <router-link
         to="/reports"
-        class="min-w-0 rounded-lg bg-white p-4 shadow-md transition-shadow hover:shadow-lg sm:p-6"
+        class="min-w-0 rounded-lg bg-white p-3 shadow-md transition-shadow hover:shadow-lg sm:p-6"
       >
-        <div class="flex items-center gap-4">
-          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-purple-100">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-100 sm:h-12 sm:w-12"
+          >
             <svg
               class="w-6 h-6 text-purple-600"
               fill="none"
@@ -101,7 +107,7 @@
     <!-- Statistics -->
     <div class="mb-8 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
       <!-- Company Info -->
-      <div class="min-w-0 rounded-lg bg-white p-4 shadow sm:p-6">
+      <div class="min-w-0 rounded-lg bg-white p-3 shadow sm:p-6">
         <h3 class="text-lg font-semibold text-gray-900 mb-4">Informasi Perusahaan</h3>
         <div class="space-y-3">
           <div class="flex flex-col gap-1 sm:flex-row sm:justify-between">
@@ -128,7 +134,7 @@
       </div>
 
       <!-- Features -->
-      <div class="min-w-0 rounded-lg bg-white p-4 shadow sm:p-6">
+      <div class="min-w-0 rounded-lg bg-white p-3 shadow sm:p-6">
         <h3 class="text-lg font-semibold text-gray-900 mb-4">Fitur Aplikasi</h3>
         <ul class="space-y-3">
           <li class="flex items-start gap-2 text-gray-700">
