@@ -103,5 +103,5 @@ All notable changes to the Sales Minimarket Frontend project will be documented 
 - [ ] Delivery tracking visualization
 - [ ] Real-time order status updates via WebSocket
 - [ ] Multi-language support (i18n)
-- [ ] PWA capability (offline support)
+- [x] PWA capability (installable app shell and offline status indicator)
 - [ ] Dark mode theme

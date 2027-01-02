@@ -4,15 +4,15 @@
       class="mx-auto flex w-full min-w-0 items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-4"
     >
       <!-- Logo -->
-      <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+      <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
         <div
           class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1 sm:h-10 sm:w-10"
         >
           <img :src="appIcon" alt="Sales Minimarket" class="w-full h-full object-contain" />
         </div>
-        <div class="min-w-0">
-          <h1 class="truncate text-sm font-bold sm:text-xl">Sales Minimarket</h1>
-          <p class="text-xs text-blue-100">Susu Olahan</p>
+        <div class="min-w-0 flex-1">
+          <h1 class="truncate whitespace-nowrap text-sm font-bold sm:text-xl">Sales Minimarket</h1>
+          <p class="truncate whitespace-nowrap text-xs text-blue-100">Susu Olahan</p>
         </div>
       </div>
 
@@ -114,6 +114,14 @@
           >
             Report
           </router-link>
+          <button
+            v-if="canInstall"
+            type="button"
+            @click="installApp"
+            class="flex w-full items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-left font-semibold hover:bg-blue-500 transition"
+          >
+            Instal aplikasi
+          </button>
         </nav>
 
         <div class="mt-8 pt-4 border-t border-blue-700">
@@ -130,7 +138,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useAuthStore } from '@/stores/authStore'
 import { useRouter } from 'vue-router'
 import appIcon from '@/assets/icon/icon_minimarket2.png'
@@ -138,6 +146,36 @@ import appIcon from '@/assets/icon/icon_minimarket2.png'
 const authStore = useAuthStore()
 const router = useRouter()
 const showMenu = ref(false)
+const canInstall = ref(false)
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
+}
+
+function handleBeforeInstallPrompt(event: Event) {
+  event.preventDefault()
+  deferredInstallPrompt = event as BeforeInstallPromptEvent
+  canInstall.value = true
+}
+
+async function installApp() {
+  if (!deferredInstallPrompt) return
+
+  await deferredInstallPrompt.prompt()
+  await deferredInstallPrompt.userChoice
+  deferredInstallPrompt = null
+  canInstall.value = false
+}
+
+onMounted(() => {
+  window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+})
 
 function toggleMenu() {
   showMenu.value = !showMenu.value

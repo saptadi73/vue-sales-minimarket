@@ -328,13 +328,23 @@ Sama seperti di atas, tambah opsi di dropdown Team Sales.
 
 ## 📱 PWA (Progressive Web App)
 
-Aplikasi ini dapat dikonfigurasi sebagai PWA:
+Aplikasi sudah dikonfigurasi sebagai PWA melalui `vite-plugin-pwa`.
 
-1. Buat file `public/manifest.json`
-2. Tambah `manifest` link di `index.html`
-3. Buat `public/service-worker.js` untuk caching
+- Manifest dibuat saat build production.
+- Service worker melakukan precache terhadap app shell dan asset statis.
+- Aplikasi menggunakan mode `standalone` dengan dukungan portrait mobile.
+- Tombol **Instal aplikasi** muncul pada browser yang menyediakan install prompt.
+- API Odoo tidak disimpan ke cache; transaksi tetap membutuhkan koneksi internet.
+- Saat offline, aplikasi menampilkan indikator koneksi dan app shell tetap dapat dibuka jika sudah pernah dimuat.
 
-(Dokumentasi PWA akan ditambahkan di update berikutnya)
+Build dan verifikasi:
+
+```bash
+npm run build
+npm run preview
+```
+
+Untuk Android Chrome, buka situs melalui HTTPS lalu gunakan tombol instalasi atau menu **Install app**. Untuk iOS Safari, gunakan menu **Add to Home Screen**.
 
 ## 🐛 Troubleshooting
 
