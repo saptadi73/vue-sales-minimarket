@@ -9,6 +9,7 @@ export const API_CONFIG = {
   endpoints: {
     // Auth
     authenticate: '/api/sales/authenticate',
+    changePassword: '/web/session/change_password',
 
     // Susu Olahan
     susuOlahanCustomers: '/api/sales/susu-olahan/customers',

@@ -33,10 +33,15 @@ Saat tombol Login ditekan, frontend mengirim JSON-RPC `POST /api/sales/authentic
 - Daftar, detail, perubahan, dan konfirmasi Sales Order.
 - Laporan pengiriman berdasarkan periode, toko, dan kendaraan.
 - Ekspor laporan untuk kebutuhan operasional.
+- Ganti password akun Odoo melalui menu pengguna.
 
 ## 5. Alur Request
 
 Frontend memanggil endpoint API Odoo di bawah `/api/sales/*`. Pada production, Nginx juga menyediakan reverse proxy `/api/` ke `https://siskab.kanjabung.com` sebagai jalur kompatibilitas. Konfigurasi frontend tetap menggunakan URL Odoo fixed di `src/config/app.ts`.
+
+### Ganti Password
+
+Menu **Ganti Password** menggunakan endpoint standar Odoo `POST /web/session/change_password` melalui session login aktif. Pengguna mengisi password saat ini, password baru, dan konfirmasi password baru. Frontend tidak menyimpan password dan tidak mengirim password melalui custom header.
 
 ## 6. Build dan Deployment
 

@@ -113,6 +113,35 @@ export const authService = {
     }
   },
 
+  /** Change the current user's password through Odoo's authenticated session. */
+  async changePassword(
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<{ success: boolean; message: string }> {
+    try {
+      const response = await postJsonRpc<any>(API_CONFIG.endpoints.changePassword, {
+        fields: {
+          old_pwd: currentPassword,
+          new_password: newPassword,
+          confirm_pwd: newPassword,
+        },
+      })
+
+      const errorMessage =
+        response?.error?.message || response?.error || response?.message || response?.reason
+      if (errorMessage) {
+        return { success: false, message: String(errorMessage) }
+      }
+
+      return { success: true, message: 'Password berhasil diubah.' }
+    } catch (error) {
+      return {
+        success: false,
+        message: extractBackendAuthErrorMessage(error),
+      }
+    }
+  },
+
   /**
    * Logout (clear session)
    */

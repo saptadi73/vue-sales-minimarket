@@ -114,6 +114,14 @@
           >
             Report
           </router-link>
+          <router-link
+            to="/change-password"
+            @click="showMenu = false"
+            class="block rounded-lg px-4 py-2 hover:bg-blue-700 transition"
+            active-class="bg-blue-700 font-semibold"
+          >
+            Ganti Password
+          </router-link>
           <button
             v-if="canInstall"
             type="button"
